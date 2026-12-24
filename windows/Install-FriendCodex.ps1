@@ -19,7 +19,8 @@ foreach ($Profile in @('base', 'fast')) {
     $Destination = Join-Path $HomePath "friend-api-$Profile.config.toml"
     $Content = Get-Content -Raw -LiteralPath $Source
     $Content = $Content.Replace('__FRIEND_CODEX_TOKEN_SCRIPT__', $TokenScript)
-    Set-Content -LiteralPath $Destination -Value $Content -Encoding UTF8
+    $Utf8NoBom = New-Object System.Text.UTF8Encoding -ArgumentList $false
+    [System.IO.File]::WriteAllText($Destination, $Content, $Utf8NoBom)
 }
 
 Write-Host "FriendCodex Windows profiles installed in $HomePath"

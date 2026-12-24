@@ -118,6 +118,12 @@ Codex 不提供一个通用配置项，让第三方 API 档位在每个官方桌
 
 ## 回滚
 
+Windows 删除隔离目录即可回滚，不会删除朋友原来的 Codex 配置：
+
+```powershell
+Remove-Item -Recurse -Force "$env:APPDATA\FriendCodex"
+```
+
 删除隔离目录即可回滚这套配置，朋友原来的 Codex home 不受影响：
 
 ```bash
