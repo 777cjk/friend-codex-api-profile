@@ -20,6 +20,8 @@
 
 官方 ChatGPT 网页和官方 ChatGPT 桌面应用不能仅靠提示词把账号订阅额度替换成另一把 API 密钥。这个包适用于支持自定义 Codex provider 的 Codex CLI/桌面运行方式。账号登录和 API 计费身份仍然分开。
 
+云端 AI 的执行边界见 [`CLOUD_EXECUTION.md`](CLOUD_EXECUTION.md)。仓库可以被云端 AI 拉取和检查，但 Windows 安装必须在朋友 Windows 本机执行，或者给 AI 接入 Windows 远程终端。
+
 真正的 API 密钥不要提交到 Git、不要写进 TOML，也不要粘贴到聊天记录。给朋友使用时建议为他创建单独、可撤销、有限额的 API 令牌。
 
 ## Windows 安装

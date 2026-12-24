@@ -11,6 +11,8 @@ cd friend-codex-api-profile
 
 请把整个 `friend-codex-api-profile` 目录交给 AI，并让它先读取 `PROMPT.md`。
 
+如果 AI 运行在 Linux 云端，请同时让它读取 `CLOUD_EXECUTION.md`。它可以检查仓库并生成 Windows 命令，但不能把文件写入朋友的 Windows 电脑。
+
 可以直接发送这句话：
 
 ```text

@@ -1,6 +1,6 @@
 # 交给 AI 执行的唯一提示词
 
-你现在是执行代理。请直接读取本目录的 `README.md`、`windows/` 和 `profiles/`，在目标 Windows 电脑上完成配置。不要只给教程，不要重新设计一套方案。
+你现在是执行代理。请直接读取本目录的 `README.md`、`CLOUD_EXECUTION.md`、`windows/` 和 `profiles/`，在目标 Windows 电脑上完成配置。不要只给教程，不要重新设计一套方案。
 
 请先判断目标系统。朋友的电脑是 Windows 时，必须使用 `windows/Bootstrap-FriendCodex.ps1`、`windows/Check-FriendCodexEnvironment.ps1`、`windows/Install-FriendCodex.ps1`、`windows/friend-codex.ps1` 和 Windows 配置模板。只有目标系统明确是 macOS 时，才使用 `bin/` 下的 shell 脚本。
 
