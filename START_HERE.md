@@ -50,3 +50,7 @@ Invoke-WebRequest -UseBasicParsing 'https://raw.githubusercontent.com/777cjk/fri
 
 - `features.fast_mode = true` 让 Codex 保留加速入口
 - `service_tier = "priority"` 让加速配置请求优先档位
+
+如果朋友打开的是已经运行的官方 Codex/ChatGPT 窗口，新窗口会继续沿用原来的 provider，可能消耗账号额度。必须完全退出桌面进程，再通过 `windows\friend-codex.ps1 fast app` 启动 FriendCodex。启动后先运行 `windows\Test-FriendCodexRoute.ps1` 验收 API 路由。
+
+账号登录和 API 额度的关系见 [`ROUTING.md`](ROUTING.md)。

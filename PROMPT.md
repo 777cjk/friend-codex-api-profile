@@ -24,7 +24,9 @@ Windows 执行顺序：
 5. 如果 API base URL 或模型没有额外提供，使用仓库默认值。若用户提供了自定义值，使用 `-ApiBaseUrl` 和 `-Model` 传给 Bootstrap，不要把 token 拼到 URL 或命令行。
 6. 不触碰原来的 `%USERPROFILE%\.codex`、生产配置、其他账号的 `auth.json` 或已有密钥。
 7. 如果 API token 尚未配置，只提示用户运行 `Set-FriendCodexToken.ps1`。不要索取、回显或写入聊天记录。
-8. 先用 `windows/friend-codex.ps1 stable --help` 做无网络启动检查。若用户明确要求桌面端，再提示退出已有 Codex 后执行 `windows/friend-codex.ps1 fast app`。若出现 `DESKTOP_APP_UNAVAILABLE`，报告桌面子命令不可用，保留 CLI 启动路径。
-9. 最后报告实际写入的路径、已配置的 provider、普通档和加速档的差异，以及尚未做的真实登录和 API 调用验收。
+8. 先用 `windows/friend-codex.ps1 stable --help` 做无网络启动检查，再运行 `windows/Test-FriendCodexRoute.ps1`。它只请求 `/models`，不发送模型任务，不显示 token。只有路由返回成功时才报告 API provider 已连通。
+9. 若用户明确要求桌面端，必须先完全退出正在运行的 ChatGPT/Codex 桌面进程，再执行 `windows/friend-codex.ps1 fast app`。如果出现 `DESKTOP_APP_ALREADY_RUNNING`，不要绕过它，也不要声称已经切换路由。
+10. 若出现 `DESKTOP_APP_UNAVAILABLE`，报告桌面子命令不可用，保留 CLI 启动路径。
+11. 最后报告实际写入的路径、已配置的 provider、普通档和加速档的差异，以及尚未做的真实登录、桌面新窗口和 API 模型调用验收。
 
 交付时请明确说明：账号登录态与 API 计费身份是分开的，`priority` 可能消耗更多额度，官方桌面按钮是否能动态切换第三方 API 档位取决于客户端能力。

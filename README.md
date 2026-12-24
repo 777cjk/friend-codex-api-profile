@@ -71,6 +71,18 @@ Invoke-WebRequest -UseBasicParsing 'https://raw.githubusercontent.com/777cjk/fri
 .\windows\friend-codex.ps1 fast app
 ```
 
+桌面端必须在启动前完全退出已有 ChatGPT/Codex 窗口。正在运行的桌面进程会继续使用它启动时的 provider，打开新窗口不会自动切换到 FriendCodex 配置。启动器遇到已有进程会返回 `DESKTOP_APP_ALREADY_RUNNING` 并停止。
+
+安装和录入 token 后，先做 API 路由验收：
+
+```powershell
+.\windows\Test-FriendCodexRoute.ps1
+```
+
+预期输出是 `route=api ... provider=friend_api`。这个检查只调用 `/models`，不会创建模型任务。
+
+账号登录和 API 额度是两个独立路由。`requires_openai_auth = true` 只保留账号登录要求，真正决定模型请求和额度归属的是 `model_provider = "friend_api"`。完整说明见 [`ROUTING.md`](ROUTING.md)。
+
 也可以直接在终端运行 `windows\friend-codex.cmd`。首次启动时，Codex 仍会要求朋友登录自己的账号。登录态保存在 `%APPDATA%\FriendCodex\home`。
 
 ## macOS 安装
