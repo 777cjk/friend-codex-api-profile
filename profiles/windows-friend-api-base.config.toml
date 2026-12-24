@@ -1,5 +1,5 @@
 # Windows ordinary API profile. API token is read by the PowerShell helper.
-model = "gpt-5.6-sol"
+model = "__FRIEND_CODEX_MODEL__"
 model_provider = "friend_api"
 model_reasoning_effort = "high"
 service_tier = "default"
@@ -11,7 +11,7 @@ fast_mode = true
 
 [model_providers.friend_api]
 name = "Friend API Stable"
-base_url = "https://yf.xqdgsy.com/v1"
+base_url = "__FRIEND_CODEX_API_BASE_URL__"
 wire_api = "responses"
 requires_openai_auth = true
 request_max_retries = 0

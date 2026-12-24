@@ -1,3 +1,8 @@
+param(
+    [string]$ApiBaseUrl = $(if ($env:FRIEND_CODEX_API_BASE_URL) { $env:FRIEND_CODEX_API_BASE_URL } else { '' }),
+    [string]$Model = $(if ($env:FRIEND_CODEX_MODEL) { $env:FRIEND_CODEX_MODEL } else { '' })
+)
+
 $ErrorActionPreference = 'Stop'
 
 if ($env:OS -ne 'Windows_NT') {
@@ -15,7 +20,24 @@ function Has-Command([string]$Name) {
     return [bool](Get-Command $Name -ErrorAction SilentlyContinue)
 }
 
+function Add-NpmGlobalPath {
+    if (Has-Command 'npm') {
+        $prefix = (& npm config get prefix 2>$null | Select-Object -First 1)
+        if ($prefix) {
+            $prefix = $prefix.ToString().Trim()
+            if (Test-Path -LiteralPath $prefix) {
+                $env:Path = "$prefix;$env:Path"
+            }
+        }
+        $npmAppData = Join-Path $env:APPDATA 'npm'
+        if (Test-Path -LiteralPath $npmAppData) {
+            $env:Path = "$npmAppData;$env:Path"
+        }
+    }
+}
+
 function Install-WingetPackage([string]$CommandName, [string]$PackageId) {
+    Refresh-ProcessPath
     if (Has-Command $CommandName) {
         return
     }
@@ -28,6 +50,7 @@ function Install-WingetPackage([string]$CommandName, [string]$PackageId) {
 }
 
 Set-ExecutionPolicy -Scope Process Bypass -Force
+Refresh-ProcessPath
 
 if (-not (Has-Command 'winget')) {
     Write-Error 'BOOTSTRAP_BLOCKED_WINGET: install Microsoft App Installer from https://apps.microsoft.com/detail/9nblggh4nns1, reopen PowerShell, then run this script again.'
@@ -42,6 +65,7 @@ if (-not (Has-Command 'npm')) {
     throw 'BOOTSTRAP_BLOCKED_NODE: npm is still unavailable after installing Node.js LTS. Reopen PowerShell and run this script again.'
 }
 
+Add-NpmGlobalPath
 if (-not (Has-Command 'codex')) {
     Write-Host 'Installing the official @openai/codex CLI package...'
     & npm install --global @openai/codex
@@ -49,6 +73,7 @@ if (-not (Has-Command 'codex')) {
         throw "npm failed to install @openai/codex with exit code $LASTEXITCODE"
     }
     Refresh-ProcessPath
+    Add-NpmGlobalPath
 }
 
 if (-not (Has-Command 'codex')) {
@@ -77,7 +102,10 @@ if (-not (Test-Path -LiteralPath (Join-Path $Root 'profiles'))) {
 }
 
 $Installer = Join-Path $Root 'windows\Install-FriendCodex.ps1'
-& $Installer
+$InstallerArgs = @()
+if ($ApiBaseUrl) { $InstallerArgs += @('-ApiBaseUrl', $ApiBaseUrl) }
+if ($Model) { $InstallerArgs += @('-Model', $Model) }
+& $Installer @InstallerArgs
 if ($LASTEXITCODE -ne 0) {
     throw 'FriendCodex configuration did not complete.'
 }

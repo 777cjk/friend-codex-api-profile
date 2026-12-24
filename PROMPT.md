@@ -21,9 +21,10 @@ Windows 执行顺序：
 2. 先运行 `windows/Check-FriendCodexEnvironment.ps1`。如果输出 `ENVIRONMENT_BLOCKED`，说明当前 AI 在 Linux、云端或其他非 Windows 环境。此时不要声称已安装，不要继续写入任何配置，只把 Windows 本机命令交给用户。
 3. 如果 Git、Node.js、npm 或 Codex CLI 缺失，运行 `windows/Bootstrap-FriendCodex.ps1`。它使用 Windows 自带 PowerShell 和 `winget` 安装 Git、Node.js LTS 和官方 `@openai/codex` CLI，然后运行隔离配置安装器。
 4. 如果 `winget` 缺失，报告 `BOOTSTRAP_BLOCKED_WINGET`，提示用户安装 Microsoft App Installer，不能声称已经安装完成。
-5. 不触碰原来的 `%USERPROFILE%\.codex`、生产配置、其他账号的 `auth.json` 或已有密钥。
-6. 如果 API token 尚未配置，只提示用户运行 `Set-FriendCodexToken.ps1`。不要索取、回显或写入聊天记录。
-7. 先用 `windows/friend-codex.ps1 stable --help` 做无网络启动检查。若用户明确要求桌面端，再提示退出已有 Codex 后执行 `windows/friend-codex.ps1 fast app`。
-8. 最后报告实际写入的路径、已配置的 provider、普通档和加速档的差异，以及尚未做的真实登录和 API 调用验收。
+5. 如果 API base URL 或模型没有额外提供，使用仓库默认值。若用户提供了自定义值，使用 `-ApiBaseUrl` 和 `-Model` 传给 Bootstrap，不要把 token 拼到 URL 或命令行。
+6. 不触碰原来的 `%USERPROFILE%\.codex`、生产配置、其他账号的 `auth.json` 或已有密钥。
+7. 如果 API token 尚未配置，只提示用户运行 `Set-FriendCodexToken.ps1`。不要索取、回显或写入聊天记录。
+8. 先用 `windows/friend-codex.ps1 stable --help` 做无网络启动检查。若用户明确要求桌面端，再提示退出已有 Codex 后执行 `windows/friend-codex.ps1 fast app`。若出现 `DESKTOP_APP_UNAVAILABLE`，报告桌面子命令不可用，保留 CLI 启动路径。
+9. 最后报告实际写入的路径、已配置的 provider、普通档和加速档的差异，以及尚未做的真实登录和 API 调用验收。
 
 交付时请明确说明：账号登录态与 API 计费身份是分开的，`priority` 可能消耗更多额度，官方桌面按钮是否能动态切换第三方 API 档位取决于客户端能力。

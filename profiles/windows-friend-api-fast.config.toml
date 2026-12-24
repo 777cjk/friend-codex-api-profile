@@ -1,5 +1,5 @@
 # Windows accelerated API profile. priority may consume more quota.
-model = "gpt-5.6-sol"
+model = "__FRIEND_CODEX_MODEL__"
 model_provider = "friend_api"
 model_reasoning_effort = "high"
 service_tier = "priority"
@@ -11,7 +11,7 @@ fast_mode = true
 
 [model_providers.friend_api]
 name = "Friend API Fast"
-base_url = "https://yf.xqdgsy.com/v1"
+base_url = "__FRIEND_CODEX_API_BASE_URL__"
 wire_api = "responses"
 requires_openai_auth = true
 request_max_retries = 0

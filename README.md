@@ -37,6 +37,12 @@ Set-ExecutionPolicy -Scope Process Bypass
 
 `Bootstrap-FriendCodex.ps1` 会先确认当前确实是 Windows 本机，再尝试用 `winget` 安装 Git、Node.js LTS 和官方 `@openai/codex` CLI，最后运行 FriendCodex 隔离配置。Windows 自带 PowerShell 是唯一预期已有的执行入口。
 
+默认使用当前 API provider 的 `https://yf.xqdgsy.com/v1` 和 `gpt-5.6-sol`。需要换成自己的 API 入口或模型时，在 Bootstrap 中显式传入：
+
+```powershell
+.\windows\Bootstrap-FriendCodex.ps1 -ApiBaseUrl 'https://your-api.example/v1' -Model 'your-model-id'
+```
+
 如果提示 `BOOTSTRAP_BLOCKED_WINGET`，先从 Microsoft App Installer 安装 `winget`，重新打开 PowerShell 后再运行 Bootstrap。安装软件可能弹出 UAC 或安装协议确认，需要朋友本人完成。
 
 如果电脑还没有 Git，可以直接在 Windows PowerShell 下载 Bootstrap。这个入口只依赖 Windows 自带 PowerShell 和网络：
