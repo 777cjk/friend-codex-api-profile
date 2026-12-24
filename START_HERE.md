@@ -1,5 +1,14 @@
 # 发给 AI 的入口
 
+仓库地址：<https://github.com/777cjk/friend-codex-api-profile>
+
+AI 可以先执行：
+
+```bash
+git clone https://github.com/777cjk/friend-codex-api-profile.git
+cd friend-codex-api-profile
+```
+
 请把整个 `friend-codex-api-profile` 目录交给 AI，并让它先读取 `PROMPT.md`。
 
 可以直接发送这句话：
