@@ -1,0 +1,25 @@
+# 普通 API 档。请先确认 base_url 是你愿意承担费用的 API 入口。
+model = "gpt-5.6-sol"
+model_provider = "friend_api"
+model_reasoning_effort = "high"
+service_tier = "default"
+project_doc_max_bytes = 0
+forced_login_method = "chatgpt"
+
+[features]
+fast_mode = true
+
+[model_providers.friend_api]
+name = "Friend API Stable"
+base_url = "https://yf.xqdgsy.com/v1"
+wire_api = "responses"
+requires_openai_auth = true
+request_max_retries = 0
+stream_max_retries = 0
+stream_idle_timeout_ms = 600000
+
+[model_providers.friend_api.auth]
+command = "__FRIEND_CODEX_HOME__/bin/friend-codex-token"
+args = []
+timeout_ms = 5000
+refresh_interval_ms = 30000

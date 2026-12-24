@@ -1,0 +1,11 @@
+#!/bin/sh
+set -eu
+if [ -n "${FRIEND_CODEX_API_TOKEN:-}" ]; then
+  printf '%s' "$FRIEND_CODEX_API_TOKEN"
+  exit 0
+fi
+if command -v security >/dev/null 2>&1; then
+  security find-generic-password -a "${USER:-$(id -un)}" -s friend-codex-api-token -w 2>/dev/null && exit 0
+fi
+printf '%s\n' 'FriendCodex API token is not configured.' >&2
+exit 78

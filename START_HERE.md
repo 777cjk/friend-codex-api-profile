@@ -1,0 +1,21 @@
+# 发给 AI 的入口
+
+请把整个 `friend-codex-api-profile` 目录交给 AI，并让它先读取 `PROMPT.md`。
+
+可以直接发送这句话：
+
+```text
+请执行这个目录里的 PROMPT.md。你是执行代理，请在我的 Mac 上完成 FriendCodex 隔离配置，并按提示词做无密钥检查。不要只解释步骤，不要改动我原来的 ~/.codex，不要索取或回显 API key。完成后报告实际写入路径和未验收项。
+```
+
+这个仓库的结构是：
+
+- `PROMPT.md` 是 AI 的执行指令
+- `bin/install.sh` 是安装器
+- `bin/friend-codex` 是普通档和加速档启动器
+- `profiles/` 是 Codex 配置模板
+
+当前配置对应的加速逻辑来自两项设置：
+
+- `features.fast_mode = true` 让 Codex 保留加速入口
+- `service_tier = "priority"` 让加速配置请求优先档位

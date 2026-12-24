@@ -1,0 +1,23 @@
+#!/bin/sh
+set -eu
+profile="${1:-stable}"
+shift || true
+case "$profile" in
+  stable) profile_name=friend-api-base ;;
+  fast) profile_name=friend-api-fast ;;
+  *) echo 'Usage: friend-codex [stable|fast] [codex args...]' >&2; exit 2 ;;
+esac
+home="${FRIEND_CODEX_HOME:-$HOME/Library/Application Support/FriendCodex/home}"
+config="$home/$profile_name.config.toml"
+[ -f "$config" ] || { echo "Profile missing. Run ./bin/install.sh first." >&2; exit 7; }
+export CODEX_HOME="$home"
+codex="${CODEX_BIN:-$HOME/.npm-global/bin/codex}"
+if [ "${1:-}" = "app" ]; then
+  # Desktop builds use CODEX_HOME/config.toml and reject --profile.
+  # Switch only the isolated FriendCodex home, never the friend's default home.
+  cp "$config" "$home/config.toml"
+  chmod 600 "$home/config.toml"
+  shift
+  exec "$codex" app "$@"
+fi
+exec "$codex" --profile "$profile_name" "$@"
