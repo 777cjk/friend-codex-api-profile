@@ -1,19 +1,19 @@
 # 朋友版 Codex API 配置包
 
-这是一个可交给配置 AI 执行的仓库。发送给 AI 时，优先把本仓库和 `PROMPT.md` 一起提供。`PROMPT.md` 是唯一执行入口，其他文件是它要落地的配置和脚本。
+这是一个可交给配置 AI 执行的仓库。Windows 是当前朋友设备的目标系统。发送给 AI 时，优先把本仓库和 `PROMPT.md` 一起提供。`PROMPT.md` 是唯一执行入口，其他文件是它要落地的配置和脚本。
 
 这套配置复用现有 Codex 路线的结构。
 
 - 朋友继续用自己的 ChatGPT/Codex 账号登录。
 - Codex 请求通过 `model_providers.friend_api` 发送到 API 端点。
-- API 令牌只从朋友电脑的环境变量或 macOS 钥匙串读取，不写入仓库。
+- API 令牌只从朋友电脑的环境变量或本机加密存储读取，不写入仓库。
 - `fast_mode = true` 保留 Codex 界面的加速入口。
 - `friend-api-fast` 配置把 `service_tier` 设为 `priority`。它可能消耗更高额度，默认配置保持普通档。
 
 ## 这套交付物是什么
 
 - **仓库** 负责保存配置模板、令牌读取脚本和安装器。
-- **提示词** 负责告诉 AI 如何在朋友的 Mac 上执行安装、保留登录态和做无密钥检查。
+- **提示词** 负责告诉 AI 如何在朋友的 Windows 电脑上执行安装、保留登录态和做无密钥检查。
 - **不是**把 API key 写进去的压缩包。真实令牌仍由你单独提供给朋友，或者由朋友在自己的钥匙串中录入。
 
 ## 先说清楚的边界
@@ -22,7 +22,38 @@
 
 真正的 API 密钥不要提交到 Git、不要写进 TOML，也不要粘贴到聊天记录。给朋友使用时建议为他创建单独、可撤销、有限额的 API 令牌。
 
-## 安装
+## Windows 安装
+
+在 PowerShell 中执行：
+
+```powershell
+git clone https://github.com/777cjk/friend-codex-api-profile.git
+cd friend-codex-api-profile
+Set-ExecutionPolicy -Scope Process Bypass
+.\windows\Install-FriendCodex.ps1
+```
+
+安装令牌。脚本会使用 Windows 当前用户的 DPAPI 加密保存，不把明文写入配置文件：
+
+```powershell
+& "$env:APPDATA\FriendCodex\home\bin\Set-FriendCodexToken.ps1"
+```
+
+普通档：
+
+```powershell
+.\windows\friend-codex.ps1 stable
+```
+
+桌面端加速档：
+
+```powershell
+.\windows\friend-codex.ps1 fast app
+```
+
+也可以直接在终端运行 `windows\friend-codex.cmd`。首次启动时，Codex 仍会要求朋友登录自己的账号。登录态保存在 `%APPDATA%\FriendCodex\home`。
+
+## macOS 安装
 
 把整个目录交给朋友后，在 macOS 终端执行：
 

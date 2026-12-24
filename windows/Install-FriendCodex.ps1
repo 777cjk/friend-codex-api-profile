@@ -1,0 +1,33 @@
+$ErrorActionPreference = 'Stop'
+
+$Root = Split-Path -Parent $PSScriptRoot
+$HomePath = if ($env:FRIEND_CODEX_HOME) {
+    $env:FRIEND_CODEX_HOME
+} else {
+    Join-Path $env:APPDATA 'FriendCodex\home'
+}
+
+$BinPath = Join-Path $HomePath 'bin'
+New-Item -ItemType Directory -Force -Path $HomePath, $BinPath | Out-Null
+
+Copy-Item (Join-Path $PSScriptRoot 'friend-codex-token.ps1') (Join-Path $BinPath 'friend-codex-token.ps1') -Force
+Copy-Item (Join-Path $PSScriptRoot 'Set-FriendCodexToken.ps1') (Join-Path $BinPath 'Set-FriendCodexToken.ps1') -Force
+
+$TokenScript = (Join-Path $BinPath 'friend-codex-token.ps1').Replace('\', '/')
+foreach ($Profile in @('base', 'fast')) {
+    $Source = Join-Path $Root "profiles\windows-friend-api-$Profile.config.toml"
+    $Destination = Join-Path $HomePath "friend-api-$Profile.config.toml"
+    $Content = Get-Content -Raw -LiteralPath $Source
+    $Content = $Content.Replace('__FRIEND_CODEX_TOKEN_SCRIPT__', $TokenScript)
+    Set-Content -LiteralPath $Destination -Value $Content -Encoding UTF8
+}
+
+Write-Host "FriendCodex Windows profiles installed in $HomePath"
+Write-Host ''
+Write-Host 'Next step to store the API token using Windows user encryption:'
+Write-Host "  powershell -ExecutionPolicy Bypass -File `"$BinPath\Set-FriendCodexToken.ps1`""
+Write-Host ''
+Write-Host 'Launch the ordinary profile:'
+Write-Host "  powershell -ExecutionPolicy Bypass -File `"$PSScriptRoot\friend-codex.ps1`" stable"
+Write-Host 'Launch the fast profile:'
+Write-Host "  powershell -ExecutionPolicy Bypass -File `"$PSScriptRoot\friend-codex.ps1`" fast app"
