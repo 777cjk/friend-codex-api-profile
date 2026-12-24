@@ -30,7 +30,19 @@
 git clone https://github.com/777cjk/friend-codex-api-profile.git
 cd friend-codex-api-profile
 Set-ExecutionPolicy -Scope Process Bypass
-.\windows\Install-FriendCodex.ps1
+.\windows\Bootstrap-FriendCodex.ps1
+```
+
+`Bootstrap-FriendCodex.ps1` 会先确认当前确实是 Windows 本机，再尝试用 `winget` 安装 Git、Node.js LTS 和官方 `@openai/codex` CLI，最后运行 FriendCodex 隔离配置。Windows 自带 PowerShell 是唯一预期已有的执行入口。
+
+如果提示 `BOOTSTRAP_BLOCKED_WINGET`，先从 Microsoft App Installer 安装 `winget`，重新打开 PowerShell 后再运行 Bootstrap。安装软件可能弹出 UAC 或安装协议确认，需要朋友本人完成。
+
+如果电脑还没有 Git，可以直接在 Windows PowerShell 下载 Bootstrap。这个入口只依赖 Windows 自带 PowerShell 和网络：
+
+```powershell
+$p = Join-Path $env:TEMP 'Bootstrap-FriendCodex.ps1'
+Invoke-WebRequest -UseBasicParsing 'https://raw.githubusercontent.com/777cjk/friend-codex-api-profile/main/windows/Bootstrap-FriendCodex.ps1' -OutFile $p
+& powershell.exe -NoProfile -ExecutionPolicy Bypass -File $p
 ```
 
 安装令牌。脚本会使用 Windows 当前用户的 DPAPI 加密保存，不把明文写入配置文件：

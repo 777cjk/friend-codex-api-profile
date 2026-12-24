@@ -21,8 +21,20 @@ cd friend-codex-api-profile
 
 ```powershell
 Set-ExecutionPolicy -Scope Process Bypass
-.\windows\Install-FriendCodex.ps1
+.\windows\Bootstrap-FriendCodex.ps1
 ```
+
+如果朋友的 Windows 还没有 Git、Node.js 或 Codex CLI，Bootstrap 会尝试使用 `winget` 安装它们。
+
+如果电脑还没有 Git，可以直接在 Windows PowerShell 执行这个无 Git 入口：
+
+```powershell
+$p = Join-Path $env:TEMP 'Bootstrap-FriendCodex.ps1'
+Invoke-WebRequest -UseBasicParsing 'https://raw.githubusercontent.com/777cjk/friend-codex-api-profile/main/windows/Bootstrap-FriendCodex.ps1' -OutFile $p
+& powershell.exe -NoProfile -ExecutionPolicy Bypass -File $p
+```
+
+如果 AI 自己运行在 Linux 云端，它只能报告 `ENVIRONMENT_BLOCKED`，无法替朋友操作 Windows 本机。此时必须让朋友在 Windows PowerShell 执行这些命令，或者把 AI 运行环境连接到朋友的 Windows 电脑。
 
 这个仓库的结构是：
 

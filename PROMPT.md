@@ -2,7 +2,7 @@
 
 你现在是执行代理。请直接读取本目录的 `README.md`、`windows/` 和 `profiles/`，在目标 Windows 电脑上完成配置。不要只给教程，不要重新设计一套方案。
 
-请先判断目标系统。朋友的电脑是 Windows 时，必须使用 `windows/Install-FriendCodex.ps1`、`windows/friend-codex.ps1` 和 Windows 配置模板。只有目标系统明确是 macOS 时，才使用 `bin/` 下的 shell 脚本。
+请先判断目标系统。朋友的电脑是 Windows 时，必须使用 `windows/Bootstrap-FriendCodex.ps1`、`windows/Check-FriendCodexEnvironment.ps1`、`windows/Install-FriendCodex.ps1`、`windows/friend-codex.ps1` 和 Windows 配置模板。只有目标系统明确是 macOS 时，才使用 `bin/` 下的 shell 脚本。
 
 在 Windows 上配置一套隔离的 FriendCodex 环境，目标如下：
 
@@ -18,10 +18,12 @@
 Windows 执行顺序：
 
 1. 检查目标机器是否为 Windows、Codex CLI 是否存在、PowerShell 是否可用、目标目录是否可写。
-2. 执行 `Set-ExecutionPolicy -Scope Process Bypass`，再运行 `windows/Install-FriendCodex.ps1`。
-3. 不触碰原来的 `%USERPROFILE%\.codex`、生产配置、其他账号的 `auth.json` 或已有密钥。
-4. 如果 API token 尚未配置，只提示用户运行 `Set-FriendCodexToken.ps1`。不要索取、回显或写入聊天记录。
-5. 先用 `windows/friend-codex.ps1 stable --help` 做无网络启动检查。若用户明确要求桌面端，再提示退出已有 Codex 后执行 `windows/friend-codex.ps1 fast app`。
-6. 最后报告实际写入的路径、已配置的 provider、普通档和加速档的差异，以及尚未做的真实登录和 API 调用验收。
+2. 先运行 `windows/Check-FriendCodexEnvironment.ps1`。如果输出 `ENVIRONMENT_BLOCKED`，说明当前 AI 在 Linux、云端或其他非 Windows 环境。此时不要声称已安装，不要继续写入任何配置，只把 Windows 本机命令交给用户。
+3. 如果 Git、Node.js、npm 或 Codex CLI 缺失，运行 `windows/Bootstrap-FriendCodex.ps1`。它使用 Windows 自带 PowerShell 和 `winget` 安装 Git、Node.js LTS 和官方 `@openai/codex` CLI，然后运行隔离配置安装器。
+4. 如果 `winget` 缺失，报告 `BOOTSTRAP_BLOCKED_WINGET`，提示用户安装 Microsoft App Installer，不能声称已经安装完成。
+5. 不触碰原来的 `%USERPROFILE%\.codex`、生产配置、其他账号的 `auth.json` 或已有密钥。
+6. 如果 API token 尚未配置，只提示用户运行 `Set-FriendCodexToken.ps1`。不要索取、回显或写入聊天记录。
+7. 先用 `windows/friend-codex.ps1 stable --help` 做无网络启动检查。若用户明确要求桌面端，再提示退出已有 Codex 后执行 `windows/friend-codex.ps1 fast app`。
+8. 最后报告实际写入的路径、已配置的 provider、普通档和加速档的差异，以及尚未做的真实登录和 API 调用验收。
 
 交付时请明确说明：账号登录态与 API 计费身份是分开的，`priority` 可能消耗更多额度，官方桌面按钮是否能动态切换第三方 API 档位取决于客户端能力。

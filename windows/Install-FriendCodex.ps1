@@ -1,6 +1,11 @@
 $ErrorActionPreference = 'Stop'
 
 $Root = Split-Path -Parent $PSScriptRoot
+$Doctor = Join-Path $PSScriptRoot 'Check-FriendCodexEnvironment.ps1'
+& $Doctor
+if ($LASTEXITCODE -ne 0) {
+    throw 'FriendCodex environment check failed. Run this script on the friend Windows computer.'
+}
 $HomePath = if ($env:FRIEND_CODEX_HOME) {
     $env:FRIEND_CODEX_HOME
 } else {
